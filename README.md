@@ -4,6 +4,8 @@ Interactive cleanup for [Worktrunk](https://worktrunk.dev) worktrees and branche
 `wt list` in an [fzf](https://github.com/junegunn/fzf) picker with a preview pane, lets you mark
 several entries with Tab, toggle the removal flags live, and runs one `wt remove` per marked entry.
 
+![A terminal recording: wt list shows four worktrees, wt-cleanup opens the fzf picker, two merged worktrees are marked with Tab and removed, and wt list shows the two that are left](docs/demo/demo.gif)
+
 ```shell
 cd ~/src/my-repo
 wt-cleanup              # worktrees only
@@ -85,6 +87,15 @@ Tests need [bats-core](https://github.com/bats-core/bats-core) and Ruby. `wt` an
 so neither needs to be installed. The script resolves its helper (`libexec/wt-cleanup/`) relative
 to its real path, following symlinks, so the same file works from a checkout, `./install` and a
 Homebrew `libexec`.
+
+The demo GIF above is generated with [vhs](https://github.com/charmbracelet/vhs): run
+`docs/demo/seed.sh`, then `vhs docs/demo/demo.tape` from the repo root.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for how to report a bug or send a pull request. This project follows
+the [Code of Conduct](CODE_OF_CONDUCT.md). For questions see [SUPPORT.md](SUPPORT.md), and report security
+problems as described in [SECURITY.md](SECURITY.md).
 
 ## License
 
